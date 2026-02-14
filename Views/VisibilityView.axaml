@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AstroDB.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="500"
+             x:Class="AstroDB.Views.VisibilityView"
+             x:DataType="vm:VisibilityViewModel">
+
+    <Grid ColumnDefinitions="300, *" Margin="20">
+        
+        <Border Grid.Column="0" Background="#CC101015" CornerRadius="15" Padding="20" BorderBrush="#30FFFFFF" BorderThickness="1">
+            <StackPanel Spacing="15">
+                <TextBlock Text="⚙️ Параметри" FontSize="18" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+                <Separator Background="#30FFFFFF"/>
+
+                <StackPanel>
+                    <TextBlock Text="Об'єкт спостереження" Foreground="#8899AA" FontSize="12" Margin="0,0,0,5"/>
+                    <ComboBox ItemsSource="{Binding AstroObjects}" 
+                              SelectedItem="{Binding SelectedObject}"
+                              HorizontalAlignment="Stretch" PlaceholderText="Виберіть зірку...">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Дата" Foreground="#8899AA" FontSize="12" Margin="0,0,0,5"/>
+                    <DatePicker SelectedDate="{Binding SelectedDate}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <TextBlock Text="Час" Foreground="#8899AA" FontSize="12" Margin="0,0,0,5"/>
+                    <TimePicker SelectedTime="{Binding SelectedTime}" HorizontalAlignment="Stretch"/>
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*, 10, *">
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Широта" Foreground="#8899AA" FontSize="12"/>
+                        <NumericUpDown Value="{Binding ObserverLat}" ShowButtonSpinner="False"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Довгота" Foreground="#8899AA" FontSize="12"/>
+                        <NumericUpDown Value="{Binding ObserverLon}" ShowButtonSpinner="False"/>
+                    </StackPanel>
+                </Grid>
+
+                <Button Command="{Binding CalculateCommand}" 
+                        Content="Розрахувати" 
+                        Background="#00D4FF" Foreground="Black" FontWeight="Bold"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                        Height="40" CornerRadius="8" Margin="0,15,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Margin="20,0,0,0" Background="#10000000" BorderBrush="#00D4FF" BorderThickness="1" CornerRadius="15">
+            <Grid>
+                <Ellipse Width="300" Height="300" Stroke="#2000D4FF" StrokeThickness="2" Opacity="0.5"/>
+                <Ellipse Width="200" Height="200" Stroke="#2000D4FF" StrokeThickness="1" Opacity="0.3"/>
+                <Line StartPoint="150,0" EndPoint="150,300" Stroke="#2000D4FF" StrokeThickness="1"/>
+                <Line StartPoint="0,150" EndPoint="300,150" Stroke="#2000D4FF" StrokeThickness="1"/>
+
+                <TextBlock Text="{Binding ResultText}" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           FontFamily="Consolas" FontSize="16" Foreground="#00FF88"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+</UserControl>

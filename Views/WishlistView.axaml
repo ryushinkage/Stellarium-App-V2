@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AstroDB.ViewModels"
+             x:Class="AstroDB.Views.WishlistView"
+             x:DataType="vm:WishlistViewModel">
+
+    <Grid RowDefinitions="Auto, *" Margin="20">
+        
+        <Border Background="#20FFFFFF" CornerRadius="10" Padding="15" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" Spacing="15" VerticalAlignment="Center">
+                <TextBlock Text="📋 План спостережень" FontSize="20" FontWeight="Bold" Foreground="White"/>
+                <Button Command="{Binding LoadCommand}" Content="🔄 Перерахувати висоту" Background="#00D4FF" Foreground="Black"/>
+                
+                <Button Content="📄 Експорт PDF"
+                        Click="ExportPdf_Click"
+                        Background="#FFFFFF"
+                        Foreground="Black"/>
+            </StackPanel>
+        </Border>
+        
+
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl ItemsSource="{Binding WishlistItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#151520" BorderBrush="#30FFFFFF" BorderThickness="1" 
+                                CornerRadius="8" Margin="0,0,0,10" Padding="15">
+                            
+                            <Grid ColumnDefinitions="*, Auto, 150">
+                                
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,10,0">
+                                    <StackPanel Orientation="Horizontal" Spacing="10">
+                                        <TextBlock Text="{Binding Entry.AstroObject.Name}" 
+                                                   FontSize="18" FontWeight="Bold" Foreground="White"/>
+                                        <Border Background="#20FFFFFF" CornerRadius="4" Padding="5,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Entry.AstroObject.Constellation.Name}" 
+                                                       FontSize="11" Foreground="#8899AA"/>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <Grid ColumnDefinitions="*, Auto" Margin="0,8,0,0">
+                                        <TextBox Text="{Binding Entry.Notes}" 
+                                                 Watermark="Додати нотатку..."
+                                                 Background="Transparent"
+                                                 BorderThickness="0,0,0,1"
+                                                 BorderBrush="#40FFFFFF"
+                                                 Foreground="#AA88FF"
+                                                 FontSize="12"
+                                                 Padding="0,5"/>
+
+                                        <Button Grid.Column="1" 
+                                                Command="{Binding $parent[UserControl].((vm:WishlistViewModel)DataContext).SaveNoteCommand}"
+                                                CommandParameter="{Binding}"
+                                                Background="Transparent"
+                                                BorderThickness="0"
+                                                ToolTip.Tip="Зберегти нотатку"
+                                                Cursor="Hand">
+                                            <TextBlock Text="💾" FontSize="16"/>
+                                        </Button>
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0">
+                                    <TextBlock Text="Висота зараз:" FontSize="10" Foreground="#8899AA" HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding AltitudeText}" 
+                                               FontSize="22" FontWeight="Bold" 
+                                               Foreground="{Binding Color}" 
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Spacing="5">
+                                    <Button Command="{Binding $parent[UserControl].((vm:WishlistViewModel)DataContext).MarkObservedCommand}" 
+                                            CommandParameter="{Binding}"
+                                            Content="{Binding StatusIcon}" 
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                            Background="#20FFFFFF"/>
+                                    
+                                    <Button Command="{Binding $parent[UserControl].((vm:WishlistViewModel)DataContext).RemoveCommand}" 
+                                            CommandParameter="{Binding}"
+                                            Content="🗑 Видалити" 
+                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                            Background="#20FF0000" Foreground="#FF5555"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

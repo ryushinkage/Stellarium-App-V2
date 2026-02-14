@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:AstroDB.ViewModels"
+             xmlns:m="clr-namespace:AstroDB.Models"
+             xmlns:stats="clr-namespace:AstroDB.Models.Stats"
+             x:Class="AstroDB.Views.StatisticsView"
+             x:DataType="vm:StatisticsViewModel">
+
+    <StackPanel Margin="16">
+
+        <TextBlock Text="📊 Статистика"
+                   FontSize="20"
+                   FontWeight="Bold"
+                   Margin="0,0,0,12"/>
+
+        <WrapPanel Margin="0,0,0,12">
+
+            <Border Padding="12" BorderThickness="1" CornerRadius="8" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Усього" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Stats.Total}" FontSize="16"/>
+                </StackPanel>
+            </Border>
+
+            <Border Padding="12" BorderThickness="1" CornerRadius="8" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="Спостережено" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Stats.Observed}" FontSize="16"/>
+                    <TextBlock Text="{Binding Stats.ObservedPercent, StringFormat={}{0:F1}%}"
+                               Opacity="0.7"/>
+                </StackPanel>
+            </Border>
+
+            <Border Padding="12" BorderThickness="1" CornerRadius="8">
+                <StackPanel>
+                    <TextBlock Text="У планах" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding Stats.Planned}" FontSize="16"/>
+                </StackPanel>
+            </Border>
+
+        </WrapPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="🔄 Оновити"
+                    Command="{Binding LoadStatsCommand}"
+                    Margin="0,0,8,0"/>
+            <Button Content="📄 Експорт PDF"
+                    Click="ExportPdf_Click"/>
+        </StackPanel>
+
+        <!-- Топ созвездий -->
+        <TextBlock Text="Топ сузір'їв"
+                   FontWeight="Bold"
+                   Margin="0,8,0,4"/>
+
+        <ItemsControl ItemsSource="{Binding Stats.TopConstellations}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="stats:StatRow">
+                    <DockPanel>
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding Count}" DockPanel.Dock="Right"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Топ типов -->
+        <TextBlock Text="Топ типів об'єктів"
+                   FontWeight="Bold"
+                   Margin="0,12,0,4"/>
+
+        <ItemsControl ItemsSource="{Binding Stats.TopTypes}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="stats:StatRow">
+                    <DockPanel>
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding Count}" DockPanel.Dock="Right"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Altitude -->
+        <TextBlock Text="Розподіл по висоті (Altitude)"
+                   FontWeight="Bold"
+                   Margin="0,12,0,4"/>
+
+        <ItemsControl ItemsSource="{Binding Stats.AltitudeDistribution}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="stats:StatRow">
+                    <DockPanel>
+                        <TextBlock Text="{Binding Name}"/>
+                        <TextBlock Text="{Binding Count}" DockPanel.Dock="Right"/>
+                    </DockPanel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+    </StackPanel>
+</UserControl>

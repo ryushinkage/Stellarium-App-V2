@@ -1,0 +1,52 @@
+    <Window xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:vm="using:AstroDB.ViewModels"
+            xmlns:views="using:AstroDB.Views" 
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+            x:Class="AstroDB.Views.MainWindow"
+            x:DataType="vm:MainWindowViewModel"
+            Icon="/Assets/avalonia-logo.ico"
+            Title="Singularity"
+            WindowStartupLocation="CenterScreen"
+            Width="1400" Height="850"
+            MinWidth="900" MinHeight="600"
+            ExtendClientAreaToDecorationsHint="True"> 
+
+        <Design.DataContext>
+            <vm:MainWindowViewModel/>
+        </Design.DataContext>
+
+        <Panel>
+            <Border>
+                <Border.Background>
+                    <RadialGradientBrush Center="50%, 90%" GradientOrigin="50%, 100%" RadiusX="150%" RadiusY="150%">
+                        <GradientStop Color="#0F0F2D" Offset="0"/>
+                        <GradientStop Color="#000000" Offset="1"/>
+                    </RadialGradientBrush>
+                </Border.Background>
+            </Border>
+            
+            <Canvas Name="StarCanvas" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+            <Grid Margin="30,40,30,30" RowDefinitions="Auto, *">
+                
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="15" Margin="0,0,0,20">
+                    <TextBlock Text="🌌" FontSize="32" VerticalAlignment="Center"/>
+                    <StackPanel>
+                        <TextBlock Text="Singularity" FontSize="26" FontWeight="Black" Foreground="White" LetterSpacing="3"/>
+                        <TextBlock Text="Version 1.0" FontSize="12" Foreground="#00D4FF" LetterSpacing="1" Opacity="0.7"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent">
+                    <TabItem Header="База зірок"> <views:SearchView DataContext="{Binding SearchVm}"/> </TabItem>
+                    <TabItem Header="Додати новий об'єкт"> <views:AddStarView DataContext="{Binding AddStarVm}"/> </TabItem>
+                    <TabItem Header="Видимість"> <views:VisibilityView DataContext="{Binding VisibilityVm}"/> </TabItem>
+                    <TabItem Header="План спостережень"> <views:WishlistView DataContext="{Binding WishlistVm}"/> </TabItem>
+                    <TabItem Header="Статистика"> <views:StatisticsView DataContext="{Binding StatisticsVm}"/> </TabItem>
+                </TabControl>
+            </Grid>
+        </Panel>
+    </Window>

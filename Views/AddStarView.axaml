@@ -1,0 +1,182 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:AstroDB.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="700"
+             x:Class="AstroDB.Views.AddStarView"
+             x:DataType="vm:AddStarViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,0,20">
+        <Grid ColumnDefinitions="*, Auto, *" Margin="0,20">
+            
+            <Border Grid.Column="1" Width="460" 
+                    Background="#CC080815" 
+                    BorderBrush="#00D4FF" BorderThickness="1" 
+                    CornerRadius="20" Padding="30">
+                
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="35" Color="#2500D4FF" Opacity="0.8" OffsetX="0" OffsetY="0"/>
+                </Border.Effect>
+                
+                <StackPanel Spacing="18">
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                        <TextBlock Text="✨" FontSize="20"/>
+                        <TextBlock Text="Новий об'єкт" FontSize="20" FontWeight="Bold" Foreground="White" LetterSpacing="1"/>
+                    </StackPanel>
+                    
+                    <Separator Background="#3000D4FF" Height="1"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Назва" FontSize="11" FontWeight="Bold" Foreground="#00D4FF" Margin="0,0,0,5" LetterSpacing="1"/>
+                        <TextBox Text="{Binding Name}" Watermark="Наприклад: Бетельгейзе" Classes="neonInput"/>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*, 15, *">
+                        
+                        <StackPanel Grid.Column="0">
+                            <StackPanel Orientation="Horizontal" Spacing="5">
+                                <TextBlock Text="Сузір'я" FontSize="11" FontWeight="Bold" Foreground="#8899AA" Margin="0,0,0,5"/>
+                                <TextBlock Text="(Новое)" FontSize="10" Foreground="#00FF00" IsVisible="{Binding IsAddingConstellation}"/>
+                            </StackPanel>
+
+                            <Grid IsVisible="{Binding !IsAddingConstellation}" ColumnDefinitions="*, 35">
+                                <ComboBox Grid.Column="0" ItemsSource="{Binding Constellations}" 
+                                          SelectedItem="{Binding SelectedConstellation}"
+                                          HorizontalAlignment="Stretch"
+                                          PlaceholderText="Вибрати...">
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                </ComboBox>
+                                <Button Grid.Column="1" Command="{Binding ToggleAddConstellationModeCommand}" 
+                                        Content="+" Background="#20FFFFFF" Foreground="#00D4FF" FontWeight="Bold"
+                                        Margin="5,0,0,0" Padding="0" HorizontalContentAlignment="Center"/>
+                            </Grid>
+
+                            <Grid IsVisible="{Binding IsAddingConstellation}" ColumnDefinitions="*, 30, 30">
+                                <TextBox Grid.Column="0" Text="{Binding NewConstellationName}" Watermark="Назва..." Classes="neonInput"/>
+                                <Button Grid.Column="1" Command="{Binding SaveNewConstellationCommand}" 
+                                        Content="✔" Background="#2000FF00" Foreground="#00FF00" Padding="0" Margin="3,0" HorizontalContentAlignment="Center"/>
+                                <Button Grid.Column="2" Command="{Binding ToggleAddConstellationModeCommand}" 
+                                        Content="↩" Background="#20FF0000" Foreground="#FF0000" Padding="0" HorizontalContentAlignment="Center"/>
+                            </Grid>
+
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Тип" FontSize="11" FontWeight="Bold" Foreground="#8899AA" Margin="0,0,0,5"/>
+                            <ComboBox ItemsSource="{Binding ObjectTypes}" 
+                                      SelectedItem="{Binding SelectedObjectType}"
+                                      HorizontalAlignment="Stretch"
+                                      PlaceholderText="Вибрати...">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding Name}"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*, 15, *">
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Яскравість" FontSize="11" FontWeight="Bold" Foreground="#8899AA" Margin="0,0,0,5"/>
+                            <NumericUpDown Value="{Binding Brightness}" Increment="0.1" 
+                                           ShowButtonSpinner="True" HorizontalContentAlignment="Center"
+                                           CornerRadius="10"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Колір" FontSize="11" FontWeight="Bold" Foreground="#8899AA" Margin="0,0,0,5"/>
+                            <ComboBox ItemsSource="{Binding StarColors}" 
+                                      SelectedItem="{Binding SelectedStarColor}"
+                                      HorizontalAlignment="Stretch"
+                                      PlaceholderText="---">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate><TextBlock Text="{Binding ColorName}"/></DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <Separator Background="#3000D4FF" Height="1" Margin="0,5"/>
+
+                    <StackPanel>
+                        <TextBlock Text="Пряме сходження (RA)" FontSize="11" FontWeight="Bold" Foreground="#00D4FF" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                        <Grid ColumnDefinitions="*, 10, *, 10, *">
+                            <Panel Grid.Column="0">
+                                <NumericUpDown Value="{Binding RaH}" Minimum="0" Maximum="23" FormatString="0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="h" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                            <Panel Grid.Column="2">
+                                <NumericUpDown Value="{Binding RaM}" Minimum="0" Maximum="59" FormatString="0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="m" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                            <Panel Grid.Column="4">
+                                <NumericUpDown Value="{Binding RaS}" Minimum="0" Maximum="59.9" FormatString="0.0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="s" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel>
+                        <TextBlock Text="Схилення (DEC)" FontSize="11" FontWeight="Bold" Foreground="#00D4FF" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                        <Grid ColumnDefinitions="*, 10, *, 10, *">
+                            <Panel Grid.Column="0">
+                                <NumericUpDown Value="{Binding DecD}" Minimum="-90" Maximum="90" FormatString="0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="°" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                            <Panel Grid.Column="2">
+                                <NumericUpDown Value="{Binding DecM}" Minimum="0" Maximum="59" FormatString="0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="′" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                            <Panel Grid.Column="4">
+                                <NumericUpDown Value="{Binding DecS}" Minimum="0" Maximum="59.9" FormatString="0.0" ShowButtonSpinner="False" HorizontalContentAlignment="Center" CornerRadius="10"/>
+                                <TextBlock Text="″" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,10,0" Foreground="#00D4FF" Opacity="0.6" IsHitTestVisible="False"/>
+                            </Panel>
+                        </Grid>
+                    </StackPanel>
+
+                    <StackPanel Margin="0,20,0,0" Spacing="15">
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="#00FF88" HorizontalAlignment="Center" FontWeight="Bold" FontSize="14"/>
+
+                        <Grid ColumnDefinitions="*, 15, Auto">
+                            <Button Grid.Column="0" Command="{Binding SaveCommand}" 
+                                    Content="{Binding ButtonText}"
+                                    Height="55" 
+                                    Background="#00D4FF" 
+                                    Foreground="Black"
+                                    CornerRadius="25"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                    FontWeight="Black" FontSize="16">
+                                <Button.Effect>
+                                    <DropShadowEffect BlurRadius="15" Color="#4000D4FF" Opacity="1" OffsetX="0" OffsetY="0"/>
+                                </Button.Effect>
+                            </Button>
+                            
+                            <Button Grid.Column="2" Command="{Binding CancelEditCommand}" 
+                                    Content="Очистити" ToolTip.Tip="Очистити форму"
+                                    Width="120" Height="55" HorizontalContentAlignment="Center"
+                                    Background="#10FF0000" 
+                                    BorderBrush="#FF4444" BorderThickness="1"
+                                    CornerRadius="25"
+                                    Foreground="White" FontWeight="Bold"/>
+                        </Grid>
+                    </StackPanel>
+
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+
+    <UserControl.Styles>
+        <Style Selector="TextBox.neonInput">
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="CornerRadius" Value="5"/>
+            <Setter Property="Background" Value="#10FFFFFF"/>
+        </Style>
+        <Style Selector="TextBox.neonInput:focus">
+            <Setter Property="BorderBrush" Value="#00D4FF"/>
+            <Setter Property="Background" Value="#20FFFFFF"/>
+        </Style>
+    </UserControl.Styles>
+</UserControl>

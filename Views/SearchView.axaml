@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AstroDB.ViewModels"
+             x:Class="AstroDB.Views.SearchView"
+             x:DataType="vm:SearchViewModel">
+
+    <Grid RowDefinitions="Auto, *" Margin="0,15,0,0">
+        
+        <Border Background="#40000000" BorderBrush="#30FFFFFF" BorderThickness="1" CornerRadius="12" Padding="15" Margin="0,0,0,15">
+            <Grid RowDefinitions="Auto, 10, Auto"> <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10">
+                    
+                    <TextBox Text="{Binding SearchText}" Width="200" Watermark="🔍 Пошук за назвою..." Classes="neonInput"/>
+
+                    <ComboBox ItemsSource="{Binding FilterConstellations}" 
+                              SelectedItem="{Binding SelectedFilterConstellation}"
+                              Width="180" PlaceholderText="Всі сузір'я">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <ComboBox ItemsSource="{Binding FilterTypes}" 
+                              SelectedItem="{Binding SelectedFilterType}"
+                              Width="150" PlaceholderText="Всі типи">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <Button Command="{Binding SearchCommand}" 
+                            Content="Знайти" 
+                            Background="#00D4FF" Foreground="Black" FontWeight="Bold"
+                            HotKey="Enter"/> <Button Command="{Binding RefreshCommand}" Content="❌" ToolTip.Tip="Скинути фільтри"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+                    
+                    <TextBlock Text="Дії з виділеним:" VerticalAlignment="Center" Foreground="#8899AA" FontSize="12"/>
+
+                    <Button Command="{Binding AddToWishlistCommand}" 
+                            Background="#20FFD700" Foreground="#FFD700" FontWeight="Bold">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <TextBlock Text="⭐"/>
+                            <TextBlock Text="В план"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Panel Width="10"/> <Button Command="{Binding EditCommand}" Background="#202196F3" Foreground="#2196F3">
+                        <TextBlock Text="✏️ Редагувати"/>
+                    </Button>
+
+                    <Button Command="{Binding DeleteCommand}" Background="#20FF0000" Foreground="#FF5555">
+                        <TextBlock Text="🗑️ Видалити"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1" 
+                  ItemsSource="{Binding AstroObjects}"
+                  SelectedItem="{Binding SelectedObject}"
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  GridLinesVisibility="Horizontal"
+                  Background="Transparent" 
+                  RowBackground="#15000000"
+                  Foreground="White"
+                  BorderThickness="0"
+                  HeadersVisibility="Column">
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Назва" Binding="{Binding Name}" Width="*" FontWeight="Bold"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding ObjectType.Name}" Width="140"/>
+                <DataGridTextColumn Header="Сузір'я" Binding="{Binding Constellation.Name}" Width="140"/>
+                <DataGridTextColumn Header="Mag" Binding="{Binding Brightness}" Width="80"/>
+                <DataGridTextColumn Header="Колір" Binding="{Binding StarColor.ColorName}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
